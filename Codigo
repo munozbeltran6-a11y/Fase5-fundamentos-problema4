@@ -1,0 +1,95 @@
+#==============================================================================
+# Universidad Nacional Abierta y a Distancia - UNAD
+# Curso: Fundamentos de Programación
+# Fase 5 - Evaluación Final POA
+# Problema 4: Videoteca Digital
+# Estudiante: Juan Camilo Muñoz Beltran
+# Grupo: 213022
+# Programa: Ingeniería Electronica 
+# ==============================================================================
+
+def contar_titulos_criterio(catalogo, umbral_calificacion, anio_limite):
+    """
+    Función que cuenta cuántos títulos cumplen simultáneamente con:
+    1. Calificación mayor o igual al umbral definido.
+    2. Año de lanzamiento mayor o igual al año límite.
+
+    Parámetros:
+        catalogo (list): Matriz con los datos de las películas.
+        umbral_calificacion (float): Calificación mínima requerida.
+        anio_limite (int): Año mínimo requerido.
+
+    Retorna:
+        int: Total de títulos que cumplen ambos criterios.
+    """
+    contador = 0
+
+    print("\n--- TÍTULOS QUE CUMPLEN CON AMBOS CRITERIOS ---")
+    for pelicula in catalogo:
+        titulo = pelicula[0]
+        anio = pelicula[1]
+        calificacion = pelicula[2]
+        genero = pelicula[3]
+
+        # Lógica de negocio: Cumplir simultáneamente ambas condiciones
+        if calificacion >= umbral_calificacion and anio >= anio_limite:
+            contador += 1
+            print(f"- {titulo} ({anio}) | Calificación: {calificacion}/10 | Género: {genero}")
+
+    return contador
+
+
+def mostrar_catalogo(catalogo):
+    """Función auxiliar para mostrar en pantalla la matriz completa."""
+    print("=" * 70)
+    print("CATÁLOGO DE LA VIDEOTECA DIGITAL")
+    print("=" * 70)
+    print(f"{'Título':<35} {'Año':<6} {'Calif.':<8} {'Género':<15}")
+    print("-" * 70)
+    for p in catalogo:
+        print(f"{p[0]:<35} {p[1]:<6} {p[2]:<8} {p[3]:<15}")
+    print("=" * 70)
+
+
+def main():
+    # 1. Matriz de datos iniciales (Contiene 8 títulos, cumple con "al menos 7")
+    # Formato: [Título, Año de lanzamiento, Calificación (1 a 10), Género]
+    catalogo = [
+        ["Inception", 2010, 8.8, "Ciencia Ficción"],
+        ["Parasite", 2019, 8.5, "Drama"],
+        ["Interstellar", 2014, 8.7, "Ciencia Ficción"],
+        ["The Godfather", 1972, 9.2, "Crimen"],
+        ["Avengers: Endgame", 2019, 8.4, "Acción"],
+        ["Spider-Man: Across the Spider-Verse", 2023, 8.7, "Animación"],
+        ["Oppenheimer", 2023, 8.9, "Biografía"],
+        ["Titanic", 1997, 7.9, "Romance"]
+    ]
+
+    # Mostrar catálogo disponible
+    mostrar_catalogo(catalogo)
+
+    # 2. Definición de umbrales / criterios (pueden ser fijos o solicitados al usuario)
+    print("\nDefina los criterios de búsqueda:")
+    try:
+        umbral_calificacion = float(input("Ingrese el umbral de calificación mínima (ejemplo: 8.5): "))
+        anio_limite = int(input("Ingrese el año límite de lanzamiento (ejemplo: 2015): "))
+    except ValueError:
+        print("\n[!] Entrada inválida. Se usarán valores predeterminados: Calif >= 8.5 y Año >= 2015")
+        umbral_calificacion = 8.5
+        anio_limite = 2015
+
+    # 3. Llamado a la función modular
+    total_cumplen = contar_titulos_criterio(catalogo, umbral_calificacion, anio_limite)
+
+    # 4. Salida solicitada en la guía
+    print("\n" + "=" * 50)
+    print("RESUMEN DE RESULTADOS")
+    print("=" * 50)
+    print(f"Criterios aplicados: Calificación >= {umbral_calificacion} Y Año >= {anio_limite}")
+    print(f"Número total de títulos que cumplen con ambos criterios: {total_cumplen}")
+    print("=" * 50)
+
+
+# Punto de entrada del script
+if __name__ == "__main__":
+    main()
